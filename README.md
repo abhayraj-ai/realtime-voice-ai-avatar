@@ -1,5 +1,7 @@
 # LinguaAI - Real-Time Conversational AI Avatar 🎙️
 
+[![CI](https://github.com/abhayraj-ai/realtime-voice-ai-avatar/actions/workflows/ci.yml/badge.svg)](https://github.com/abhayraj-ai/realtime-voice-ai-avatar/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-PolyForm_Noncommercial-orange.svg)](LICENSE)
+
 A professional, lifelike 3D AI avatar with advanced real-time conversation capabilities. Powered by OpenAI's GPT-4 and Text-to-Speech, featuring photorealistic rendering, advanced lip sync with phoneme-based viseme mapping, and a beautiful modern UI.
 
 <div align="center">
@@ -40,6 +42,19 @@ A professional, lifelike 3D AI avatar with advanced real-time conversation capab
 - **Audio**: Web Audio API, MediaRecorder API
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Icons**: [Lucide React](https://lucide.dev/)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    M[Microphone] --> V[Voice activity detection]
+    V -->|audio| STT[/api/stt: Whisper/]
+    STT -->|text| C[/api/chat: GPT streaming/]
+    K[Text input] --> C
+    C -->|sentences| TTS[/api/tts: OpenAI TTS/]
+    TTS --> A[3D avatar + lip sync]
+    A -->|finished speaking| V
+```
 
 ## 📋 Prerequisites
 
@@ -514,3 +529,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 - [Ready Player Me](https://readyplayer.me/) for the 3D avatar model
 - [OpenAI](https://openai.com/) for GPT-4 and TTS APIs
 - [Pmndrs](https://pmnd.rs/) for React Three Fiber ecosystem
+
+## Security
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
