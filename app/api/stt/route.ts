@@ -1,8 +1,11 @@
 import { OpenAI } from "openai";
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY || "",
-});
+// Created on first use so a build without OPENAI_API_KEY still succeeds.
+let client: OpenAI | null = null;
+function openai(): OpenAI {
+    client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    return client;
+}
 
 export async function POST(req: Request) {
     if (!process.env.OPENAI_API_KEY) {
@@ -23,7 +26,7 @@ export async function POST(req: Request) {
 
         console.log("Transcribing audio file:", audioFile.name, "Size:", audioFile.size);
 
-        const transcription = await openai.audio.transcriptions.create({
+        const transcription = await openai().audio.transcriptions.create({
             file: audioFile,
             model: "whisper-1",
             language: "en", // You can make this dynamic or auto-detect

@@ -1,8 +1,11 @@
 import { OpenAI } from "openai";
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY || "",
-});
+// Created on first use so a build without OPENAI_API_KEY still succeeds.
+let client: OpenAI | null = null;
+function openai(): OpenAI {
+    client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    return client;
+}
 
 export async function POST(req: Request) {
     const { messages } = await req.json();
@@ -14,7 +17,7 @@ export async function POST(req: Request) {
     }
 
     try {
-        const stream = await openai.chat.completions.create({
+        const stream = await openai().chat.completions.create({
             model: "gpt-4o-mini",
             messages: [
                 {
